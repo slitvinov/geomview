@@ -3,7 +3,7 @@ AC_INIT(geomview, [1.9.5], Claus-Justus Heine <Claus-Justus.Heine@IANS.Uni-Stutt
 AC_MSG_RESULT([configuring $PACKAGE_NAME $PACKAGE_VERSION])
 AC_CANONICAL_TARGET([])
 AM_INIT_AUTOMAKE([dist-bzip2 dist-xz 1.14])
-AM_MAINTAINER_MODE
+AM_MAINTAINER_MODE([enable])
 AC_CONFIG_SRCDIR([src/bin/geomview/x11/gvmain.c])
 AC_CONFIG_HEADER([config.h])
 AC_CONFIG_MACRO_DIR([m4])
@@ -184,6 +184,22 @@ else
   HAVE_CXX=true
 fi
 AC_PROG_CC
+
+# Autoconf may put the compiler into a C23 mode (-std=gnu23 or later), but
+# these sources still use old-style (K&R) function definitions, which C23
+# removed.  Fall back to gnu17 when the selected mode rejects them.
+AC_MSG_CHECKING([whether $CC accepts old-style function definitions])
+AC_COMPILE_IFELSE([AC_LANG_SOURCE([[int gv_kr_test(a) int a; { return a; }]])],
+  [AC_MSG_RESULT([yes])],
+  [gv_saved_CC=$CC
+   CC="$CC -std=gnu17"
+   AC_COMPILE_IFELSE([AC_LANG_SOURCE([[int gv_kr_test(a) int a; { return a; }]])],
+     [AC_MSG_RESULT([no, adding -std=gnu17])],
+     [CC=$gv_saved_CC
+      AC_MSG_RESULT([no])
+      AC_MSG_WARN([$CC rejects old-style function definitions and -std=gnu17
+does not help.  The build is likely to fail.])])])
+
 GEOMVIEW_ISO_C99_CHECK
 AC_PROG_AWK
 AC_PROG_INSTALL
@@ -571,6 +587,28 @@ OpenGL.]),
 
 ########################################################################
 
+# On macOS, Motif comes from Homebrew, and so must the X11 headers used with
+# it: Xm/Xm.h includes X11/extensions/Print.h, which XQuartz no longer ships.
+# Default to that tree when Motif is installed there so that a plain
+# ./configure works.  Explicit --with-motif, --x-includes and --x-libraries
+# still take precedence.
+case $host_os in
+  darwin*)
+    if test -z "$MOTIF_DIR" ; then
+      for gv_brew_dir in /opt/homebrew /usr/local ; do
+        if test -f "$gv_brew_dir/include/Xm/Xm.h" &&
+           test -f "$gv_brew_dir/include/X11/extensions/Print.h" ; then
+          AC_MSG_RESULT([using Motif and X11 from $gv_brew_dir])
+          MOTIF_DIR=$gv_brew_dir
+          test "x$x_includes" = xNONE && x_includes=$gv_brew_dir/include
+          test "x$x_libraries" = xNONE && x_libraries=$gv_brew_dir/lib
+          break
+        fi
+      done
+    fi
+    ;;
+esac
+
 #
 # Store X library link line in XLIBS
 #
@@ -664,7 +702,7 @@ if test "z${OPENGL_DIR}" != "zno"; then
   else
     USER_OPENGL_DIR=""
   fi
-  GEOM_FIND_I_OPTION(GL/gl.h, ["$USER_OPENGL_DIR" "" "/usr/local/include"])
+  GEOM_FIND_I_OPTION(GL/gl.h, ["$USER_OPENGL_DIR" "" "$x_includes" "/usr/local/include"])
   if test "$GEOM_I_OPTION" = "0" ; then
     AC_MSG_WARN([
 Can't find OpenGL header file GL/gl.h.  Geomview does not require OpenGL
@@ -679,7 +717,7 @@ See the file INSTALL.Geomview for details.
   # through the X11 GLX extension; so check for glx.h as well.
   #
   #
-  GEOM_FIND_I_OPTION(GL/glx.h, ["$USER_OPENGL_DIR" "" "/usr/local/include"])
+  GEOM_FIND_I_OPTION(GL/glx.h, ["$USER_OPENGL_DIR" "" "$x_includes" "/usr/local/include"])
   if test "$GEOM_I_OPTION" = "0" ; then
     AC_MSG_WARN([
 Can't find OpenGL header file GL/glx.h.  Geomview does not require OpenGL

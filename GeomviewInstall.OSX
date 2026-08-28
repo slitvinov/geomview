@@ -1,6 +1,33 @@
 Mac OS X
 --------
 
+Current versions, with Homebrew (Apple Silicon or Intel)
+--------------------------------------------------------
+
+    brew install openmotif
+    brew install --cask xquartz    # needed to run geomview, not to build it
+
+    autoreconf -fi
+    ./configure
+    make
+    make install
+
+configure takes Motif and X11 from the Homebrew prefix rather than from
+XQuartz.  That is deliberate: Xm/Xm.h includes X11/extensions/Print.h,
+and XQuartz stopped shipping it when the X print extension was dropped,
+so the X11 headers have to come from the same tree as Motif.  Use
+--with-motif, --x-includes and --x-libraries to point somewhere else.
+
+Start XQuartz before running geomview; it needs an X server.  The
+OpenGL renderer currently dies with a MIT-SHM error from Mesa under
+XQuartz, so run
+
+    geomview -noopengl
+
+which uses the X11 renderer instead.
+
+Older Mac OS X versions
+-----------------------
 X11 (on the Mac OS X Install DVD) and the X11SDK (part of the Xcode Developer Tools)
 must be installed before Geomview can be compiled. OpenMotif or Lesstif can be
 manually compiled from source or installed with a package manager like Fink
