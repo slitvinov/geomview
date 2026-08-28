@@ -3254,7 +3254,7 @@ um canal alfa na imagem de textura. Aqueles programas que n@~{a}o trabalham dire
 suporte a textura n@~{a}o existe silenciosamente ignoram tentativas de uso de mapeamento
 de textura. Uma textura @'{e} especificada como parte de uma estrutura de apar@^{e}ncia
 (Veja @ref{Aparencias}).  Resumidamente, se fornece uma imagem de textura
-(Veja tamb@'{e}m @ref{image, Objetos de imagem}), a qual @'{e} considerada contida em um quadrado
+(Veja tamb@'{e}m @ref{image objects, Objetos de imagem}), a qual @'{e} considerada contida em um quadrado
 no espa@,{c}o parametrizado @code{(s,t)} no intervalo 0 <= s <= 1, 0 <= t <= 1.
 Ent@~{a}o se fornece uma primitiva geom@'{e}trica, com cada v@'{e}rtice acompanhado com
 as coordenadas de textura @code{(s,t)}.  Se a texturiza@,{c}@~{a}o estiver habilitada, a
@@ -3281,7 +3281,7 @@ clamp   none  -ou-  s  -ou-  t  -ou-  st
   ou ambos de s-coordenadas ou t-coordenadas menor que 0 ou
   maior que 1 s@~{a}o remapeadas para 1 ou para 0, respectivamente.
 
-image @{ <especifica@,{c}@~{a}o de imagem> (@ref{image, Objetos de imagem}) @}
+image @{ <especifica@,{c}@~{a}o de imagem> (@ref{image objects, Objetos de imagem}) @}
   Especifica a atual imagem de textura. Imagens de textura podem ter 
   1, 2, 3 ou 4 canais:
     1 canal:  lumin@^{a}ncia
@@ -3289,7 +3289,7 @@ image @{ <especifica@,{c}@~{a}o de imagem> (@ref{image, Objetos de imagem}) @}
     3 canais: dados RGB
     4 canais: dados RGBA
 
-  Veja @ref{image, Objetos de imagem}, para a defini@,{c}@~{a}o atual de
+  Veja @ref{image objects, Objetos de imagem}, para a defini@,{c}@~{a}o atual de
   objetos de imagem. O canal usado por alfa @'{e} somente interpretado
   como m@'{a}scara: onde a m@'{a}cara @'{e} zero, pixels s@~{a}o simplesmente
   omitidos. Uma exce@,{c}@~{a}o @'{e} o caso onde @emph{apply}
@@ -3302,7 +3302,7 @@ file      nomearquivo
 alphafile nomearquivo
   @emph{Isso @'{e} considerado obsoleto, e somente mantido por compatibilidade,
   o moderno caminho @'{e} usar o novo objeto imagem OOGL. Veja 
-  @ref{image, Objetos de imagem}.  O material documentado aqui pode
+  @ref{image objects, Objetos de imagem}.  O material documentado aqui pode
   ainda funcionar apesar disso}
 
   Especifica arquivos de imagem contendo a textura.
@@ -3329,7 +3329,7 @@ alphafile nomearquivo
   tamanho que a imagem @code{file}.
 
   @emph{Objetos imagem fornecem um caminho mais flex@'{i}vel para especificar dados de
-  textura. Veja @ref{image, Objetos de imagem}.}
+  textura. Veja @ref{image objects, Objetos de imagem}.}
 
 apply   modulate  -ou-  blend  -ou-  decal
   Indica como a imagem de textura @'{e} aplicada @`{a} superf@'{i}cie.
@@ -4880,7 +4880,7 @@ cor de fundo com suas pr@'{o}prias escolhas.
 @item imagem de fundo
 Pelas mesmas raz@~{o}es mostradas acima,somente a referida GUI n@~{a}o sobrescreve essa
 op@,{c}@~{a}o. A imagem @'{e} centralizada em "Normalized-Device-Coordinates"/NDC @code{(0,0,-1)}; a imagem
-n@~{a}o @'{e} redimensonada, apenas dese-nhada por tr@'{a}s de tudo mais como @'{e}. Veja @ref{image,
+n@~{a}o @'{e} redimensonada, apenas dese-nhada por tr@'{a}s de tudo mais como @'{e}. Veja @ref{image objects,
 Objetos de imagem}.
 
 @end table

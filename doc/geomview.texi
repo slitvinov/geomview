@@ -3185,7 +3185,7 @@ an alpha-channel in the texture image. Those rendering back-ends which
 don't support texturing silently ignore attempts to use texture
 mapping. A texture is specified as part of an appearance structure
 (@pxref{Appearances}).  Briefly, one provides a texture image
-(@pxref{image, Image objects}), which is considered to lie in a square
+(@pxref{image objects, Image objects}), which is considered to lie in a square
 in @code{(s,t)} parameter space in the range 0 <= s <= 1, 0 <= t <= 1.
 Then one provides a geometric primitive, with each vertex tagged with
 @code{(s,t)} texture coordinates.  If texturing is enabled, the
@@ -3211,14 +3211,14 @@ clamp   none  -or-  s  -or-  t  -or-  st
   @code{st}, either or both of s- or t-coordinates less than 0 or
   greater than 1 are clamped to 1 or 0, respectively.
 
-image @{ <image specification> (@pxref{image, Image objects}) @}
+image @{ <image specification> (@pxref{image objects, Image objects}) @}
   Specify the actual texture image. Images can have 1, 2, 3 or 4 channels:
     1 channel:  luminance
     2 channels: luminance and alpha
     3 channels: RGB data
     4 channels: RGBA data
 
-  @xref{image, Image objects}, for the actual definition of image
+  @xref{image objects, Image objects}, for the actual definition of image
   objects. The alpha-channel is only interpreted as mask: where the mask
   is zero, pixels are simply not drawn. An exception is the case where
   @emph{apply} is equal to @emph{modulate} and translucency is enabled:
@@ -3229,7 +3229,7 @@ image @{ <image specification> (@pxref{image, Image objects}) @}
 file      filename
 alphafile filename
   @emph{This is considered obsolete, and only kept for compatibility,
-  the modern way is to use the new OOGL image object. @xref{image, Image objects}.
+  the modern way is to use the new OOGL image object. @xref{image objects, Image objects}.
   The stuff documented here should still work, though}
 
   Specifies image file(s) containing the texture.
@@ -3255,7 +3255,7 @@ alphafile filename
   as the @code{file} image.
 
   @emph{Image objects provide a more flexible way to specify texture
-  data. @xref{image, Image objects}.}
+  data. @xref{image objects, Image objects}.}
 
 apply   modulate  -or-  blend  -or-  decal
   Indicates how the texture image is applied to the surface.
@@ -4781,7 +4781,7 @@ background color with its own settings.
 @item background image
 Same reasoning as above, only that the GUI does not override this
 setting. The image is centered at NDC co-ordinates @code{(0,0,-1)}; it
-is not resized, just painted behind everything else as is. @xref{image,
+is not resized, just painted behind everything else as is. @xref{image objects,
 Image objects}.
 
 @end table
