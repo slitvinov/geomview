@@ -64,7 +64,7 @@ static inline void bzero(char *mem, int len)
 }
 #endif
 
-#if !HAVE_FINITE
+#if !HAVE_FINITE && !defined(finite)
 static inline int finite(double v)
 {
   return (! (v <= 0.0 || v > 0.0));
